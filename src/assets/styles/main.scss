@@ -1,0 +1,14 @@
+/**
+ * Només @use: no s'hi inclou codi SCSS.
+ * Ordre ITCSS: dependències > base > components > pàgines.
+ */
+@use "dependencies";
+@use "base/base";
+@use "components/header";
+@use "components/footer";
+@use "components/speaker";
+@use "components/section";
+@use "layouts/portada";
+@use "layouts/ponents";
+@use "layouts/article";
+@use "layouts/concurs";

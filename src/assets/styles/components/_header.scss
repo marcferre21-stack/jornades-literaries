@@ -1,0 +1,33 @@
+@use "../variables" as v;
+@use "../tools/functions" as fn;
+
+@layer components {
+  .site-header {
+    background: v.$color-paper;
+    border-bottom: 0.25rem solid v.$color-ink;
+
+    &__brand {
+      font-family: v.$font-family-serif;
+      font-weight: 700;
+      color: v.$color-brick;
+    }
+
+    &__link {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  // Pàgina activa marcada amb :has() a partir de data-page de <main>
+  @each $page in ("index", "ponents", "article", "concurs") {
+    body:has(main[data-page="#{$page}"]) .site-header__link[href*="#{$page}"] {
+      color: v.$color-ink;
+      background: v.$color-mustard;
+    }
+  }
+
+  .site-header__link {
+    padding-inline: fn.spacing(1.5);
+  }
+}

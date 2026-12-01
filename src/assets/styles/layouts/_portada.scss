@@ -1,0 +1,168 @@
+@use "../variables" as v;
+@use "../tools/functions" as fn;
+@use "../tools/mixins" as m;
+
+// Portada: cartell amb CSS Grid. Base = fallback amb flex (sense grid).
+@layer pages {
+  .poster {
+    display: flex;
+    flex-direction: column;
+    gap: fn.spacing(2);
+    padding-block: fn.spacing(4);
+
+    &__cell {
+      flex: 1 1 auto;
+      padding: fn.spacing(3);
+      border: 0.25rem solid v.$color-ink;
+    }
+
+    &__cell--title {
+      color: v.$color-paper;
+      background: v.$color-brick;
+    }
+
+    &__cell--date {
+      background: v.$color-mustard;
+    }
+
+    &__cell--stamp {
+      color: v.$color-mustard;
+      text-align: center;
+      background: v.$color-ink;
+    }
+
+    &__cell--about {
+      background: #fff;
+    }
+
+    &__cell--quote {
+      color: v.$color-paper;
+      background: v.$color-sage;
+    }
+
+    &__cell--agenda {
+      container-name: agenda;
+      container-type: inline-size;
+      background: v.$color-paper;
+    }
+
+    &__cell--cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: fn.spacing(1);
+      align-items: center;
+      background: v.$color-mustard;
+    }
+
+    &__title {
+      margin: 0;
+      font-size: clamp(2.5rem, 9vw, 5.5rem);
+      line-height: 1;
+    }
+
+    &__edition {
+      margin: 0 0 fn.spacing(1);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    &__date {
+      margin: 0;
+      font-family: v.$font-family-serif;
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    &__stamp {
+      margin: 0;
+      font-family: v.$font-family-serif;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 700;
+    }
+
+    &__quote {
+      margin: 0;
+      font-family: v.$font-family-serif;
+      font-size: fn.rem(22);
+      font-style: italic;
+    }
+  }
+
+  .agenda {
+    display: grid;
+    gap: fn.spacing(2);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    &__day {
+      display: block;
+      font-weight: 700;
+      color: v.$color-brick;
+    }
+  }
+
+  // Si el contenidor de l'agenda és prou ample, els 3 dies van en columnes
+  @container agenda (min-width: 36rem) {
+    .agenda {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @supports (display: grid) {
+    .poster {
+      display: grid;
+      grid-template-areas:
+        "title"
+        "date"
+        "stamp"
+        "about"
+        "quote"
+        "agenda"
+        "cta";
+      grid-template-columns: 1fr;
+
+      @include m.up(md) {
+        grid-template-areas:
+          "title title title title date date"
+          "title title title title stamp stamp"
+          "about about quote quote quote quote"
+          "agenda agenda agenda agenda agenda agenda"
+          "cta cta cta cta cta cta";
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      &__cell--title {
+        grid-area: title;
+      }
+
+      &__cell--date {
+        grid-area: date;
+      }
+
+      &__cell--stamp {
+        display: grid;
+        grid-area: stamp;
+        place-content: center;
+      }
+
+      &__cell--about {
+        grid-area: about;
+      }
+
+      &__cell--quote {
+        grid-area: quote;
+      }
+
+      &__cell--agenda {
+        grid-area: agenda;
+      }
+
+      &__cell--cta {
+        grid-area: cta;
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Bases del concurs de microrelats Paraula Viva." />
+    <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
+    <!-- do not remove this line! -->
+    <title>Premi Paraula Viva · Concurs de microrelats</title>
+  </head>
+  <body>
+    <include src="./views/header.html"></include>
+    <main id="contingut" data-page="concurs">
+      <section class="contest-hero">
+        <h1 class="contest-hero__title">Premi Paraula Viva</h1>
+        <p class="contest-hero__subtitle">Concurs de microrelats en català. Màxim 300 paraules. Tema lliure.</p>
+        <a class="contest-hero__cta" href="#bases">Llegeix les bases</a>
+      </section>
+      <div class="container">
+        <h2 class="section-title" id="bases">Premis</h2>
+        <ul class="prizes">
+          <li class="prizes__item prizes__item--gold"><div class="prizes__body"><p class="prizes__amount">600 €</p><h3 class="h5">Primer premi</h3><p>Publicació en una plaqueta i lectura pública.</p></div></li>
+          <li class="prizes__item prizes__item--silver"><div class="prizes__body"><p class="prizes__amount">300 €</p><h3 class="h5">Segon premi</h3><p>Lot de llibres de les editorials convidades.</p></div></li>
+          <li class="prizes__item prizes__item--bronze"><div class="prizes__body"><p class="prizes__amount">150 €</p><h3 class="h5">Tercer premi</h3><p>Val per a la llibreria local.</p></div></li>
+        </ul>
+        <h2 class="section-title">Calendari</h2>
+        <ul class="dates">
+          <li class="dates__item"><strong>Obertura de presentació d'originals</strong><span>1 de febrer de 2027</span></li>
+          <li class="dates__item"><strong>Tancament de presentació</strong><span>15 d'abril de 2027</span></li>
+          <li class="dates__item"><strong>Lliurament dels premis</strong><span>16 de maig de 2027</span></li>
+        </ul>
+        <h2 class="section-title">Preguntes freqüents</h2>
+        <div class="accordion mb-4" id="faq">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">Qui pot participar?</button></h3>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">Qualsevol persona major de 16 anys, sigui o no del municipi.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Quantes obres puc presentar?</button></h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Una per persona, inèdita i escrita en català.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Com s'envia el text?</button></h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Per correu electrònic a <a href="mailto:jornades@vilaclara.example">jornades@vilaclara.example</a>, en format PDF i sense dades personals dins el text.</div></div>
+          </div>
+        </div>
+        <div class="alert alert-warning" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Dades fictícies: web creada amb finalitat acadèmica.</div>
+      </div>
+    </main>
+    <include src="./views/footer.html"></include>
+    <script type="module" src="./assets/scripts/main.js"></script>
+    <!-- do not remove this line! -->
+  </body>
+</html>

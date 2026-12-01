@@ -1,0 +1,92 @@
+{
+  "extends": [
+    "stylelint-config-recommended-scss",
+    "stylelint-config-recess-order"
+  ],
+  "plugins": [
+    "stylelint-scss"
+  ],
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      {
+        "message": "Les classes han de seguir BEM en kebab-case (bloc__element--modificador)"
+      }
+    ],
+    "selector-max-id": 0,
+    "selector-max-universal": 1,
+    "selector-max-specificity": "0,4,2",
+    "selector-max-compound-selectors": 4,
+    "declaration-no-important": true,
+    "max-nesting-depth": [
+      3,
+      {
+        "ignoreAtRules": [
+          "media",
+          "supports",
+          "container",
+          "layer",
+          "include",
+          "each",
+          "if"
+        ]
+      }
+    ],
+    "unit-allowed-list": [
+      "px",
+      "rem",
+      "em",
+      "%",
+      "fr",
+      "vw",
+      "vh",
+      "dvh",
+      "dvw",
+      "svh",
+      "svw",
+      "lvh",
+      "lvw",
+      "cqi",
+      "cqw",
+      "deg",
+      "s",
+      "ms"
+    ],
+    "color-named": "never",
+    "scss/dollar-variable-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+    "scss/at-mixin-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+    "scss/at-function-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+    "scss/no-global-function-names": true,
+    "scss/at-extend-no-missing-placeholder": true,
+    "scss/selector-no-redundant-nesting-selector": true,
+    "at-rule-no-unknown": null,
+    "scss/at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": [
+          "layer",
+          "container"
+        ]
+      }
+    ],
+    "property-no-unknown": [
+      true,
+      {
+        "ignoreProperties": [
+          "container-type",
+          "container-name"
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/assets/styles/vendor/**/*.scss"
+      ],
+      "rules": {
+        "no-invalid-position-at-import-rule": null
+      }
+    }
+  ]
+}

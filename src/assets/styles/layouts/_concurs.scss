@@ -1,0 +1,118 @@
+@use "../variables" as v;
+@use "../tools/functions" as fn;
+
+// Concurs: contingut lliure amb unitats noves (dvh, svh, lvw, dvw, cqi)
+// i espais de color nous (oklch, hwb, display-p3). Sense @layer.
+.contest-hero {
+  display: grid;
+  place-content: center;
+  min-height: 70svh;
+  padding-inline: 4dvw;
+  color: oklch(97% 0.02 90);
+  text-align: center;
+  // Fallback en hex per a navegadors sense oklch()
+  background: #8a2f1c;
+  background: linear-gradient(
+    135deg,
+    oklch(45% 0.14 35),
+    oklch(65% 0.15 70)
+  );
+
+  &__title {
+    margin: 0;
+    font-size: clamp(2.5rem, 12lvw, 7rem);
+    line-height: 1;
+  }
+
+  &__subtitle {
+    max-width: 40rem;
+    margin: fn.spacing(2) auto 0;
+    font-size: clamp(1.1rem, 2.5dvw, 1.75rem);
+  }
+}
+
+.prizes {
+  display: grid;
+  gap: fn.spacing(3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  &__item {
+    container-name: prize;
+    container-type: inline-size;
+    background: #fff;
+    border: 0.25rem solid hwb(25 10% 45%);
+  }
+
+  &__body {
+    padding: fn.spacing(3);
+  }
+
+  &__amount {
+    margin: 0;
+    font-family: v.$font-family-serif;
+    // Mida de lletra relativa a l'ample del contenidor (cqi)
+    font-size: clamp(2rem, 18cqi, 4rem);
+    font-weight: 700;
+    color: hwb(15 10% 35%);
+  }
+
+  &__item--gold {
+    background: #f3d98a;
+    background: oklch(88% 0.12 90);
+  }
+
+  &__item--silver {
+    background: #e4e6e8;
+    background: oklch(91% 0.01 250);
+  }
+
+  &__item--bronze {
+    background: #e7b894;
+    background: oklch(80% 0.09 55);
+  }
+}
+
+@supports (color: color(display-p3 1 0 0)) {
+  .contest-hero__cta {
+    background: color(display-p3 1 0.78 0.1);
+  }
+}
+
+@media (min-width: 768px) {
+  .prizes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@container prize (min-width: 20rem) {
+  .prizes__body {
+    padding: fn.spacing(4);
+  }
+}
+
+.contest-hero__cta {
+  justify-self: center;
+  padding: fn.spacing(1.5) fn.spacing(4);
+  margin-top: fn.spacing(3);
+  font-weight: 700;
+  color: v.$color-ink;
+  text-decoration: none;
+  background: #e3a72f;
+}
+
+.dates {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: fn.spacing(1);
+    justify-content: space-between;
+    padding-block: fn.spacing(1.5);
+    border-bottom: 0.0625rem solid hwb(0 60% 30%);
+  }
+}

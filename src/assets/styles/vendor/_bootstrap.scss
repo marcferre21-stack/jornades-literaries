@@ -1,0 +1,78 @@
+// Bootstrap 5.3 personalitzat amb variables Sass.
+// Bootstrap encara usa @import: les variables s'han de definir ABANS.
+@use "../variables" as v;
+
+// --- Colors del tema ---
+$primary: v.$color-brick;
+$secondary: v.$color-sage;
+$warning: v.$color-mustard;
+$dark: v.$color-ink;
+$light: v.$color-paper;
+$body-bg: v.$color-paper;
+$body-color: v.$color-ink;
+$link-color: v.$color-brick;
+
+// --- Tipografia ---
+$font-family-base: v.$font-family-sans-serif;
+$headings-font-family: v.$font-family-serif;
+$headings-font-weight: 700;
+
+// --- Opcions globals ---
+$enable-shadows: false;
+$enable-negative-margins: false;
+$enable-grid-classes: false;
+$enable-cssgrid: false;
+
+// --- Paràmetres de components personalitzats ---
+$navbar-padding-y: 0.75rem;
+$navbar-brand-font-size: 1.5rem;
+$navbar-brand-padding-y: 0.25rem;
+$card-border-radius: 0;
+$card-border-width: 0.125rem;
+$card-border-color: v.$color-ink;
+$card-spacer-y: 1.25rem;
+$card-spacer-x: 1.25rem;
+$card-cap-bg: v.$color-mustard;
+$btn-border-radius: 0;
+$btn-border-radius-sm: 0;
+$btn-border-radius-lg: 0;
+$btn-font-weight: 700;
+$btn-padding-x: 1.5rem;
+$badge-border-radius: 0;
+$badge-font-weight: 600;
+$accordion-border-radius: 0;
+$accordion-button-active-bg: v.$color-mustard;
+$accordion-button-active-color: v.$color-ink;
+$list-group-border-radius: 0;
+$list-group-active-bg: v.$color-brick;
+$alert-border-radius: 0;
+
+// --- Fitxers de Bootstrap necessaris (importació selectiva) ---
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+@layer bootstrap, base, components, pages;
+
+@layer bootstrap {
+  @import "bootstrap/scss/root";
+  @import "bootstrap/scss/reboot";
+  @import "bootstrap/scss/type";
+  @import "bootstrap/scss/images";
+  @import "bootstrap/scss/containers";
+  @import "bootstrap/scss/transitions";
+  @import "bootstrap/scss/buttons";
+  @import "bootstrap/scss/nav";
+  @import "bootstrap/scss/navbar";
+  @import "bootstrap/scss/card";
+  @import "bootstrap/scss/accordion";
+  @import "bootstrap/scss/badge";
+  @import "bootstrap/scss/alert";
+  @import "bootstrap/scss/list-group";
+  @import "bootstrap/scss/helpers";
+}
+
+@import "bootstrap/scss/utilities/api";

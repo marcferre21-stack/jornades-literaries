@@ -1,0 +1,94 @@
+@use "../variables" as v;
+@use "../tools/functions" as fn;
+@use "../tools/mixins" as m;
+
+@layer pages {
+  .article {
+    max-width: 48rem;
+    padding-block: fn.spacing(3) fn.spacing(5);
+    margin-inline: auto;
+    font-size: fn.rem(18);
+    line-height: 1.7;
+
+    // :is() agrupa els títols; :where() deixa l'espaiat amb especificitat 0
+    :is(h2, h3) {
+      margin-block: fn.spacing(4) fn.spacing(1);
+      font-family: v.$font-family-serif;
+    }
+
+    :where(ul, ol) {
+      padding-left: fn.spacing(3);
+      margin-block: fn.spacing(2);
+    }
+
+    :where(li + li) {
+      margin-top: fn.spacing(0.5);
+    }
+
+    &__meta {
+      font-size: fn.rem(14);
+      color: v.$color-sage;
+    }
+
+    // :has() — l'article amb citació destacada guanya una línia lateral
+    &:has(blockquote) {
+      padding-left: fn.spacing(3);
+      border-left: 0.5rem solid v.$color-mustard;
+    }
+
+    // :has() — les figures amb peu de foto reben marc i fons
+    &__figure:has(figcaption) {
+      padding: fn.spacing(1);
+      margin-block: fn.spacing(3);
+      background: #fff;
+      border: 0.125rem solid v.$color-ink;
+    }
+
+    &__img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    &__caption {
+      padding-top: fn.spacing(1);
+      font-size: fn.rem(14);
+      color: v.$color-ink;
+    }
+
+    &__quote {
+      padding: fn.spacing(2) fn.spacing(3);
+      margin-block: fn.spacing(3);
+      font-family: v.$font-family-serif;
+      font-size: fn.rem(24);
+      font-style: italic;
+      color: v.$color-paper;
+      background: v.$color-brick;
+
+      cite {
+        display: block;
+        margin-top: fn.spacing(1);
+        font-family: v.$font-family-sans-serif;
+        font-size: fn.rem(14);
+        font-style: normal;
+      }
+    }
+  }
+
+  // Parella de figures: es posen en columnes si el contenidor és ample
+  .article__gallery {
+    container-name: gallery;
+    container-type: inline-size;
+  }
+
+  .article__gallery-grid {
+    display: grid;
+    gap: fn.spacing(2);
+  }
+
+  @container gallery (min-width: 40rem) {
+    .article__gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}

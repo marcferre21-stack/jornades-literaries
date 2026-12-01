@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="t"><title id="t">Il·lustració d'una taula de taller d'escriptura</title>
+<rect width="800" height="500" fill="#f3e6c8"/><rect y="330" width="800" height="170" fill="#8a5a3a"/>
+<rect x="90" y="300" width="620" height="40" fill="#6d4429"/>
+<rect x="150" y="200" width="200" height="110" fill="#fbf6ea" stroke="#1d2b33" stroke-width="4" transform="rotate(-4 250 255)"/>
+<g stroke="#1d2b33" stroke-width="3"><line x1="170" y1="230" x2="320" y2="226"/><line x1="170" y1="250" x2="330" y2="246"/><line x1="170" y1="270" x2="300" y2="267"/></g>
+<rect x="420" y="215" width="190" height="95" fill="#8a2f1c" stroke="#1d2b33" stroke-width="4"/>
+<rect x="430" y="225" width="170" height="75" fill="#e3a72f"/>
+<circle cx="680" cy="110" r="55" fill="#e3a72f"/>
+<rect x="60" y="60" width="130" height="90" fill="#4f6b5a" stroke="#1d2b33" stroke-width="4"/>
+<line x1="125" y1="60" x2="125" y2="150" stroke="#1d2b33" stroke-width="4"/>
+<rect x="500" y="170" width="14" height="140" fill="#1d2b33" transform="rotate(25 507 240)"/>
+</svg>

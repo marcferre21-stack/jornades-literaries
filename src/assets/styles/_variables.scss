@@ -1,0 +1,20 @@
+// Tokens de disseny del projecte (paleta, tipografia, punts de ruptura)
+
+$font-family-sans-serif:
+  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+  sans-serif;
+$font-family-serif: Georgia, "Times New Roman", serif;
+
+$color-ink: #1d2b33;
+$color-brick: #8a2f1c;
+$color-mustard: #e3a72f;
+$color-paper: #fbf6ea;
+$color-sage: #4f6b5a;
+
+// Mateixos valors que els breakpoints de Bootstrap 5.3 (mobile-first)
+$breakpoints: (
+  "sm": 576px,
+  "md": 768px,
+  "lg": 992px,
+  "xl": 1200px,
+);

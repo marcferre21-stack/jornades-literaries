@@ -1,0 +1,56 @@
+@use "../variables" as v;
+@use "../tools/functions" as fn;
+
+// Targeta de ponent. El contenidor (.speaker-wrap) defineix el container query.
+.speaker-wrap {
+  container-name: speaker;
+  container-type: inline-size;
+}
+
+.speaker {
+  display: flex;
+  flex-direction: column;
+  gap: fn.spacing(2);
+  height: 100%;
+  padding: fn.spacing(3);
+  background: #fff;
+  border: 0.125rem solid v.$color-ink;
+
+  &__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: fn.rem(72);
+    aspect-ratio: 1;
+    font-family: v.$font-family-serif;
+    font-size: fn.rem(28);
+    font-weight: 700;
+    color: v.$color-paper;
+    background: v.$color-brick;
+    border-radius: 50%;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: fn.rem(22);
+  }
+
+  &__role {
+    margin: 0;
+    font-size: fn.rem(14);
+    font-weight: 600;
+    color: v.$color-sage;
+    text-transform: uppercase;
+  }
+
+  &__bio {
+    margin: 0;
+  }
+}
+
+@container speaker (min-width: 26rem) {
+  .speaker {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}

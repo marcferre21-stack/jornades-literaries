@@ -1,0 +1,38 @@
+@use "../variables" as v;
+@use "../tools/functions" as fn;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 0.1875rem solid v.$color-mustard;
+    outline-offset: 0.125rem;
+  }
+
+  .skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: fn.spacing(1) fn.spacing(2);
+    color: v.$color-paper;
+    background: v.$color-ink;
+    transform: translateY(-100%);
+
+    &:focus {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,38 @@
+@use "../variables" as v;
+@use "../tools/functions" as fn;
+@use "../tools/mixins" as m;
+
+@layer components {
+  .site-footer {
+    padding-block: fn.spacing(4);
+    margin-top: fn.spacing(6);
+    color: v.$color-paper;
+    background: v.$color-ink;
+
+    &__inner {
+      display: flex;
+      flex-direction: column;
+      gap: fn.spacing(2);
+
+      @include m.up(md) {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    &__title {
+      margin: 0;
+      font-family: v.$font-family-serif;
+      font-size: fn.rem(20);
+    }
+
+    &__text {
+      margin: 0;
+      font-size: fn.rem(14);
+    }
+
+    &__link {
+      color: v.$color-mustard;
+    }
+  }
+}

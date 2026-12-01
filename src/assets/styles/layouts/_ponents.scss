@@ -1,0 +1,42 @@
+@use "../variables" as v;
+@use "../tools/functions" as fn;
+@use "../tools/mixins" as m;
+
+// Ponents: graella amb flexbox (sense .row/.col de Bootstrap). Sense @layer.
+.speakers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: fn.spacing(3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  &__item {
+    flex: 1 1 100%;
+
+    @include m.up(md) {
+      flex-basis: calc(50% - #{fn.spacing(1.5)});
+    }
+
+    @include m.up(xl) {
+      flex-basis: calc(33.333% - #{fn.spacing(2)});
+    }
+  }
+}
+
+.workshops {
+  container-name: workshops;
+  container-type: inline-size;
+
+  &__list {
+    display: grid;
+    gap: fn.spacing(2);
+    margin: 0;
+  }
+}
+
+@container workshops (min-width: 40rem) {
+  .workshops__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
