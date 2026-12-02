@@ -146,19 +146,22 @@
       font-size: fn.rem(14);
     }
 
-    // Figura ampla: ocupa tota la graella
-    &__wide {
-      grid-column: full;
-      container-name: wide;
+    // Contenidor de figura: les dues fotos tenen la mateixa amplada i mida
+    &__media {
+      container-name: media;
       container-type: inline-size;
     }
   }
 
-  // Si la figura ampla té prou espai, es retalla en format panoràmic
-  @container wide (min-width: 50rem) {
-    .article__wide .article__img {
-      aspect-ratio: 21 / 9;
+  // Si la figura té prou espai, la foto es fixa en format 3:2 i el peu creix
+  @container media (min-width: 30rem) {
+    .article__img {
+      aspect-ratio: 3 / 2;
       object-fit: cover;
+    }
+
+    .article__caption {
+      font-size: fn.rem(16);
     }
   }
 }

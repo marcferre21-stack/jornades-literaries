@@ -15,12 +15,11 @@
   text-align: center;
 
   &__photo {
-    display: grid;
     flex: none;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-    font-size: fn.rem(72);
-    color: v.$color-brick;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 15%;
     background: v.$color-tint;
   }
 
