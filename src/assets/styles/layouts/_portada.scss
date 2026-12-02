@@ -2,7 +2,11 @@
 @use "../tools/functions" as fn;
 @use "../tools/mixins" as m;
 
-// Portada: cartell amb CSS Grid. Base = fallback amb flex (sense grid).
+// Portada: cartell amb CSS Grid, pensat com a millora progressiva.
+// 1) Base: apilat amb flex (sense grid).
+// 2) @supports (display: grid): graella d'una columna amb àrees.
+// 3) Pantalla ampla i alta: cartell amb àrees amb nom, files de mida
+//    relativa a la finestra i un segell que se solapa amb dues cel·les.
 @layer pages {
   .poster {
     display: flex;
@@ -78,7 +82,7 @@
     &__stamp {
       margin: 0;
       font-family: v.$font-family-serif;
-      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
       font-weight: 700;
     }
 
@@ -124,16 +128,6 @@
         "cta";
       grid-template-columns: 1fr;
 
-      @include m.up(md) {
-        grid-template-areas:
-          "title title title title date date"
-          "title title title title stamp stamp"
-          "about about quote quote quote quote"
-          "agenda agenda agenda agenda agenda agenda"
-          "cta cta cta cta cta cta";
-        grid-template-columns: repeat(6, 1fr);
-      }
-
       &__cell--title {
         grid-area: title;
       }
@@ -162,6 +156,44 @@
 
       &__cell--cta {
         grid-area: cta;
+      }
+    }
+
+    // Només si hi ha prou ample I alt (la graella usa unitats de viewport)
+    @media (min-width: 48em) and (min-height: 34em) {
+      .poster {
+        grid-template-areas:
+          "title title title title date date"
+          "title title title title stamp stamp"
+          "about about quote quote quote quote"
+          "agenda agenda agenda agenda agenda agenda"
+          "cta cta cta cta cta cta";
+        grid-template-rows: minmax(15rem, 34svh) auto auto auto auto;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+
+        // Segell circular: se solapa amb el títol i la data (z-index)
+        &__cell--stamp {
+          z-index: 2;
+          grid-row: 2 / 3;
+          grid-column: 4 / 6;
+          align-self: start;
+          justify-self: center;
+          width: fn.rem(170);
+          aspect-ratio: 1;
+          border-radius: 50%;
+          transform: translateY(-35%);
+        }
+
+        // La cel·la de data ocupa tot el cantó dret (de dalt a baix)
+        &__cell--date {
+          grid-row: 1 / 3;
+          grid-column: 5 / -1;
+        }
+
+        &__cell--title {
+          grid-row: 1 / 3;
+          grid-column: 1 / 5;
+        }
       }
     }
   }

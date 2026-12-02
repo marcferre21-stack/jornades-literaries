@@ -3,12 +3,43 @@
 @use "../tools/mixins" as m;
 
 @layer pages {
+  // Capçalera destacada de l'article
+  .article-hero {
+    padding-block: fn.spacing(8);
+    text-align: center;
+    background: v.$color-tint;
+
+    &__icon {
+      font-size: fn.rem(56);
+      color: v.$color-brick;
+    }
+
+    &__title {
+      margin-block: fn.spacing(2);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+    }
+
+    &__author {
+      margin: 0;
+      font-size: fn.rem(14);
+      font-weight: 700;
+      color: v.$color-sage;
+    }
+  }
+
+  // Graella: columna central estreta i possibilitat de "sortir" a tot l'ample
   .article {
-    max-width: 48rem;
-    padding-block: fn.spacing(3) fn.spacing(5);
-    margin-inline: auto;
+    display: grid;
+    grid-template-columns:
+      [full-start] 1fr [content-start] minmax(0, 48rem)
+      [content-end] 1fr [full-end];
+    padding-block: fn.spacing(5);
     font-size: fn.rem(18);
     line-height: 1.7;
+
+    > * {
+      grid-column: content;
+    }
 
     // :is() agrupa els títols; :where() deixa l'espaiat amb especificitat 0
     :is(h2, h3) {
@@ -16,7 +47,7 @@
       font-family: v.$font-family-serif;
     }
 
-    :where(ul, ol) {
+    :where(ul) {
       padding-left: fn.spacing(3);
       margin-block: fn.spacing(2);
     }
@@ -25,15 +56,75 @@
       margin-top: fn.spacing(0.5);
     }
 
-    &__meta {
-      font-size: fn.rem(14);
-      color: v.$color-sage;
+    &__lead {
+      font-family: v.$font-family-serif;
+      font-size: fn.rem(26);
+      line-height: 1.4;
+      color: v.$color-brick;
     }
 
-    // :has() — l'article amb citació destacada guanya una línia lateral
-    &:has(blockquote) {
-      padding-left: fn.spacing(3);
-      border-left: 0.5rem solid v.$color-mustard;
+    // :has() — si l'entradeta conté una citació, es posa en dues columnes
+    &__intro:has(blockquote) {
+      display: grid;
+      gap: fn.spacing(3);
+
+      @include m.up(md) {
+        grid-template-columns: 1fr 1.4fr;
+        align-items: start;
+      }
+    }
+
+    &__quote {
+      margin: 0;
+      font-family: v.$font-family-serif;
+      font-size: fn.rem(26);
+      line-height: 1.35;
+      color: v.$color-brick;
+
+      cite {
+        display: block;
+        margin-top: fn.spacing(1);
+        font-family: v.$font-family-sans-serif;
+        font-size: fn.rem(14);
+        font-style: normal;
+        color: v.$color-sage;
+      }
+    }
+
+    // Llista numerada amb cercles
+    &__steps {
+      padding: 0;
+      margin-block: fn.spacing(4);
+      list-style: none;
+      counter-reset: step;
+      border-block: 0.0625rem solid v.$color-line;
+    }
+
+    &__step {
+      position: relative;
+      padding: fn.spacing(2) 0 fn.spacing(2) fn.spacing(6);
+      counter-increment: step;
+
+      &::before {
+        position: absolute;
+        top: fn.spacing(2);
+        left: 0;
+        display: grid;
+        place-items: center;
+        width: fn.rem(36);
+        aspect-ratio: 1;
+        font-size: fn.rem(16);
+        font-weight: 700;
+        color: v.$color-brick;
+        content: counter(step);
+        border: 0.125rem solid v.$color-brick;
+        border-radius: 50%;
+      }
+    }
+
+    &__step-title {
+      display: block;
+      font-size: fn.rem(18);
     }
 
     // :has() — les figures amb peu de foto reben marc i fons
@@ -53,42 +144,21 @@
     &__caption {
       padding-top: fn.spacing(1);
       font-size: fn.rem(14);
-      color: v.$color-ink;
     }
 
-    &__quote {
-      padding: fn.spacing(2) fn.spacing(3);
-      margin-block: fn.spacing(3);
-      font-family: v.$font-family-serif;
-      font-size: fn.rem(24);
-      font-style: italic;
-      color: v.$color-paper;
-      background: v.$color-brick;
-
-      cite {
-        display: block;
-        margin-top: fn.spacing(1);
-        font-family: v.$font-family-sans-serif;
-        font-size: fn.rem(14);
-        font-style: normal;
-      }
+    // Figura ampla: ocupa tota la graella
+    &__wide {
+      grid-column: full;
+      container-name: wide;
+      container-type: inline-size;
     }
   }
 
-  // Parella de figures: es posen en columnes si el contenidor és ample
-  .article__gallery {
-    container-name: gallery;
-    container-type: inline-size;
-  }
-
-  .article__gallery-grid {
-    display: grid;
-    gap: fn.spacing(2);
-  }
-
-  @container gallery (min-width: 40rem) {
-    .article__gallery-grid {
-      grid-template-columns: repeat(2, 1fr);
+  // Si la figura ampla té prou espai, es retalla en format panoràmic
+  @container wide (min-width: 50rem) {
+    .article__wide .article__img {
+      aspect-ratio: 21 / 9;
+      object-fit: cover;
     }
   }
 }

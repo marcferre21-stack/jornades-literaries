@@ -4,7 +4,7 @@
 @layer components {
   .site-header {
     background: v.$color-paper;
-    border-bottom: 0.25rem solid v.$color-ink;
+    border-bottom: 0.125rem solid v.$color-line;
 
     &__brand {
       font-family: v.$font-family-serif;
@@ -20,7 +20,7 @@
   }
 
   // Pàgina activa marcada amb :has() a partir de data-page de <main>
-  @each $page in ("index", "ponents", "article", "concurs") {
+  @each $page in ("ponents", "article", "concurs") {
     body:has(main[data-page="#{$page}"]) .site-header__link[href*="#{$page}"] {
       color: v.$color-ink;
       background: v.$color-mustard;

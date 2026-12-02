@@ -12,22 +12,16 @@
   flex-direction: column;
   gap: fn.spacing(2);
   height: 100%;
-  padding: fn.spacing(3);
-  background: #fff;
-  border: 0.125rem solid v.$color-ink;
+  text-align: center;
 
-  &__avatar {
+  &__photo {
     display: grid;
     flex: none;
     place-items: center;
-    width: fn.rem(72);
-    aspect-ratio: 1;
-    font-family: v.$font-family-serif;
-    font-size: fn.rem(28);
-    font-weight: 700;
-    color: v.$color-paper;
-    background: v.$color-brick;
-    border-radius: 50%;
+    aspect-ratio: 4 / 3;
+    font-size: fn.rem(72);
+    color: v.$color-brick;
+    background: v.$color-tint;
   }
 
   &__name {
@@ -44,13 +38,19 @@
   }
 
   &__bio {
-    margin: 0;
+    margin: fn.spacing(1) 0 0;
   }
 }
 
-@container speaker (min-width: 26rem) {
+// Si el contenidor és ample, la foto passa al costat del text
+@container speaker (min-width: 30rem) {
   .speaker {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
+    text-align: left;
+  }
+
+  .speaker__photo {
+    width: 40%;
   }
 }

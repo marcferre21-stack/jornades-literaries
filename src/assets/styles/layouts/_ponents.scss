@@ -18,7 +18,7 @@
       flex-basis: calc(50% - #{fn.spacing(1.5)});
     }
 
-    @include m.up(xl) {
+    @include m.up(lg) {
       flex-basis: calc(33.333% - #{fn.spacing(2)});
     }
   }

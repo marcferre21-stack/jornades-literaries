@@ -31,3 +31,11 @@
     }
   }
 }
+
+.page-intro--center {
+  text-align: center;
+
+  .page-intro__lead {
+    margin-inline: auto;
+  }
+}

@@ -4,15 +4,24 @@
 
 @layer components {
   .site-footer {
-    padding-block: fn.spacing(4);
+    padding-block: fn.spacing(4) fn.spacing(3);
     margin-top: fn.spacing(6);
-    color: v.$color-paper;
-    background: v.$color-ink;
+    color: v.$color-ink;
+    background: #fff;
+    border-top: 0.125rem solid v.$color-line;
 
-    &__inner {
+    &__contact {
+      padding-bottom: fn.spacing(3);
+      margin: 0 0 fn.spacing(3);
+      text-align: center;
+      border-bottom: 0.0625rem solid v.$color-line;
+    }
+
+    &__bar {
       display: flex;
       flex-direction: column;
       gap: fn.spacing(2);
+      align-items: center;
 
       @include m.up(md) {
         flex-direction: row;
@@ -20,19 +29,39 @@
       }
     }
 
-    &__title {
-      margin: 0;
+    &__brand {
       font-family: v.$font-family-serif;
+      font-size: fn.rem(22);
+      font-weight: 700;
+      color: v.$color-brick;
+      text-decoration: none;
+    }
+
+    &__nav,
+    &__social {
+      display: flex;
+      flex-wrap: wrap;
+      gap: fn.spacing(3);
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    &__social {
+      gap: fn.spacing(2);
       font-size: fn.rem(20);
     }
 
-    &__text {
-      margin: 0;
-      font-size: fn.rem(14);
+    &__link {
+      font-weight: 600;
+      color: v.$color-brick;
     }
 
-    &__link {
-      color: v.$color-mustard;
+    &__legal {
+      margin: fn.spacing(3) 0 0;
+      font-size: fn.rem(13);
+      color: v.$color-sage;
+      text-align: center;
     }
   }
 }
